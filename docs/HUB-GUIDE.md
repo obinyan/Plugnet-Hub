@@ -63,3 +63,4 @@ These are tested: `supabase/tests/test_hub.py` runs 80 checks against a local co
 | 20 Dec 2026 | First build: database (0002_hub.sql, 80 checks), the site in sample mode (39 browser checks on desktop and phone), setup guide |
 | 22 Dec 2026 | Redesign: landing page, dashboard frame, Discover, Gallery and Plug AI pages, profile cover band; all pages kept their addresses and features (42 browser checks on desktop and phone) |
 | 22 Dec 2026 | Preview mode starts empty: one-button sign-in, add your business on the Hub, no sample businesses (22 browser checks) |
+| 22 Dec 2026 | Landing page shows the design's example people, work and featured businesses while a preview Hub is empty (lib/examples.js; never in live mode). Fixed "keepyour" in the phone headline |
