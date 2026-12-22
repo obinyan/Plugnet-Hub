@@ -19,10 +19,13 @@ const SPOTS = [
 ];
 const rank = (p) => (p.verifiedAt ? 1000 : 0) + (p.ratingAvg || 0) * 20 + (p.jobsDone || 0);
 
-function Bubble({ p, spot }) {
+// Each bubble floats slowly on its own path and pace (see .bubble in shell.css).
+const float = (i) => ({ "--fd": `${18 + (i % 4) * 4}s`, "--fdelay": `-${(i * 3.7) % 20}s`, animationName: i % 2 ? "hubFloatB" : "hubFloatA" });
+
+function Bubble({ p, spot, i = 0 }) {
   const pic = p.logoUrl;
-  if (p.example) return <Link href={`/search?category=${p.category}`} className="bubble" style={{ left: `${spot.l}%`, top: `${spot.t}%`, width: spot.s, height: spot.s }} aria-label={p.name}><ListingArt listing={{ category: p.category }} /><i aria-hidden="true">+</i></Link>;
-  return <Link href={`/p/${p.slug}`} className="bubble" style={{ left: `${spot.l}%`, top: `${spot.t}%`, width: spot.s, height: spot.s }} aria-label={`${p.displayName}, ${categoryShort(p.category)}`}>
+  if (p.example) return <Link href={`/search?category=${p.category}`} className="bubble" style={{ left: `${spot.l}%`, top: `${spot.t}%`, width: spot.s, height: spot.s, ...float(i) }} aria-label={p.name}><ListingArt listing={{ category: p.category }} /><i aria-hidden="true">+</i></Link>;
+  return <Link href={`/p/${p.slug}`} className="bubble" style={{ left: `${spot.l}%`, top: `${spot.t}%`, width: spot.s, height: spot.s, ...float(i) }} aria-label={`${p.displayName}, ${categoryShort(p.category)}`}>
     {pic ? <img src={pic} alt="" /> : <ListingArt listing={{ category: p.category }} />}
     <i aria-hidden="true">+</i>
   </Link>;
@@ -56,7 +59,7 @@ export default function HomePage() {
   return <>
     <section className="lp-hero" aria-labelledby="lp-title">
       <div className={`lp-cloud${data.ready && people.length === 0 ? " no-people" : ""}`} aria-hidden={!data.ready}>
-        {people.slice(0, SPOTS.length).map((p, i) => <Bubble key={p.businessId} p={p} spot={SPOTS[i]} />)}
+        {people.slice(0, SPOTS.length).map((p, i) => <Bubble key={p.businessId} p={p} spot={SPOTS[i]} i={i} />)}
         {top && <div className="lp-chip" style={{ left: "21%", top: "10%" }}><i className="gold">★</i><span><small>Rated by clients</small><b>{Number(top.ratingAvg).toFixed(1)} · {top.jobsDone} job{top.jobsDone === 1 ? "" : "s"} done</b></span></div>}
         <div className="lp-chip" style={{ left: "66%", top: "78%" }}><i className="green"><Icon name="check" size={15} /></i><span><small>Checked by PlugNet</small><b>Verified businesses first</b></span></div>
         <div className="lp-chip" style={{ left: "74%", top: "-4%" }}><i className="violet"><Icon name="lock" size={15} /></i><span><small>Your number stays private</small><b>until you both agree</b></span></div>

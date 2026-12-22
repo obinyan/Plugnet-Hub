@@ -272,3 +272,12 @@
 .add-biz .form-error{color:#ff9b9b;margin:0;font-size:14px}
 .lp-hero .lp-cloud.no-people { height: 190px; }
 .ai-match .ai-price { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 600; color: #c7ceff; white-space: nowrap; }
+
+/* Landing: the people around the headline float slowly. Uses "translate" so the hover lift still works. */
+.lp-cloud .bubble { animation-duration: var(--fd, 20s); animation-delay: var(--fdelay, 0s); animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; will-change: translate; }
+.lp-cloud .lp-chip { animation: hubFloatChip 14s ease-in-out infinite alternate; }
+.lp-cloud .lp-chip:nth-of-type(2n) { animation-duration: 17s; animation-delay: -6s; }
+@keyframes hubFloatA { 0% { translate: 0 0; } 25% { translate: 14px -18px; } 50% { translate: -6px -28px; } 75% { translate: -16px -8px; } 100% { translate: 8px 12px; } }
+@keyframes hubFloatB { 0% { translate: 0 0; } 25% { translate: -16px 10px; } 50% { translate: -4px 24px; } 75% { translate: 14px 8px; } 100% { translate: 6px -16px; } }
+@keyframes hubFloatChip { 0% { translate: 0 0; } 50% { translate: 0 -10px; } 100% { translate: 6px 4px; } }
+@media (prefers-reduced-motion: reduce) { .lp-cloud .bubble, .lp-cloud .lp-chip { animation: none; } }
